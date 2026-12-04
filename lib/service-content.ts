@@ -267,23 +267,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { q: "Do you support Huawei Cloud after setup?", a: "Ongoing operational support can be scoped around your environment and internal capabilities." },
     ],
   },
-  "quality-ibm-watson-workspace-in-dubai": {
-    tagline: "IBM cloud and AI workspace guidance for connected business workflows.",
-    overview:
-      "Evaluate IBM collaboration and AI workspace capabilities in the context of your existing tools, information access and user workflows. Begin with the intended business use and platform availability.",
-    features: [
-      { title: "Use-case discovery", text: "Identify teams, collaboration needs and workflows that could benefit from connected tools." },
-      { title: "Platform and integration review", text: "Assess available IBM services, integrations and compatibility with your environment." },
-      { title: "Data and access planning", text: "Consider information permissions, user roles and governance requirements." },
-      { title: "Adoption planning", text: "Prepare user guidance, testing and a measured rollout plan." },
-    ],
-    benefits: ["Use cases tied to real team needs", "Integrations assessed before rollout", "Data access and governance considered", "Adoption planned alongside technology"],
-    faqs: [
-      { q: "Can IBM workspace tools connect with our existing apps?", a: "Available integrations depend on the current products and your environment; we can review the requirements." },
-      { q: "Can you help with AI and collaboration planning?", a: "Yes. We can help define use cases, review data access and plan a responsible adoption approach." },
-      { q: "Are product names and availability subject to change?", a: "Yes. IBM product portfolios and service availability can change, so confirm current options during assessment." },
-    ],
-  },
   "disaster-recovery-as-service-draas": {
     tagline: "Cloud-based disaster recovery planned around recovery objectives.",
     overview:
@@ -401,23 +384,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { q: "Can Sophos protect both our network and laptops?", a: "Sophos offers firewall and endpoint products; the right combination depends on your requirements and licensing." },
       { q: "Can you replace or configure our existing firewall?", a: "We can assess your network and plan a deployment or replacement, including connectivity and change requirements." },
       { q: "Do you offer ongoing Sophos support?", a: "Ongoing monitoring, updates and support can be included in a service scope agreed for your environment." },
-    ],
-  },
-  "ibm-mass-360": {
-    tagline: "IBM MaaS360 endpoint management for business devices and users.",
-    overview:
-      "Manage mobile and endpoint devices with policies that reflect how employees work. Review device types, ownership, access needs and support processes before rolling out management controls.",
-    features: [
-      { title: "Device and user assessment", text: "Inventory supported devices, user groups, ownership models and access requirements." },
-      { title: "Policy design", text: "Plan enrolment, configuration, application and security policies for device groups." },
-      { title: "Deployment and onboarding", text: "Roll out management in stages and guide users through device enrolment." },
-      { title: "Lifecycle and compliance review", text: "Define processes for lost devices, staff changes, policy exceptions and device retirement." },
-    ],
-    benefits: ["More consistent device configuration", "Clearer separation of work access and device ownership", "A defined response for lost or retired devices", "Improved visibility of managed endpoints"],
-    faqs: [
-      { q: "Can MaaS360 manage employee-owned devices?", a: "Personal-device management options depend on platform support and policy choices; privacy and employee communication should be considered." },
-      { q: "Can we manage both phones and computers?", a: "MaaS360 supports endpoint management use cases; confirm current platform coverage and features for your device mix." },
-      { q: "Can you help with device enrolment?", a: "Yes. We can plan enrolment groups, policies and user guidance for a phased rollout." },
     ],
   },
   "top-security-solutions-for-ransomware-dubai": {
