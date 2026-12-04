@@ -763,35 +763,6 @@ export const serviceCopy: Record<string, SourcePageCopy> = {
       },
     ],
   },
-  "quality-ibm-watson-workspace-in-dubai": {
-    heading: "Quality IBM Watson Workspace in Dubai",
-    sections: [
-      {
-        heading: "Quality IBM Watson Workspace in Dubai",
-        paragraphs: [
-          "Rounak Computers offers a comprehensive suite of IBM Watson services in Dubai at competitive prices, catering to both large corporations and SMEs. Whether you need seamless communication for your team or want to connect with clients effortlessly, IBM Watson Workspace has you covered. It is designed for teams who collaborate and work together on a regular basis.",
-          "Further, it allows you to search all conversations to recover important documents or notes without any issues. It is also effective in connecting third-party apps with your day-to-day tools. Cognitive technology, artificial intelligence, fast conversation, and task prioritization in IBM Workspace make it a perfect messaging app for any enterprise.",
-          "We also offer several other services and are among the best cloud service providers. You can get in touch if you are looking for AWS Cloud Services or Huawei Cloud Solutions in Dubai.",
-        ],
-      },
-      {
-        heading: "Key Features of IBM Watson",
-        points: [
-          "Persistent Group Chat — Collaborate through persistent group chats.",
-          "One-On-One Direct Messaging — Communicate privately through direct messaging.",
-          "File Sharing and Storage — Store and share important files.",
-          "Unlimited Searchable History with Modifiers — Search conversation history using modifiers.",
-          "Push and Email Notifications — Stay updated with notifications and real-time metrics.",
-          "Built-In Watson Cognitive Technology — Use AI-powered cognitive technology.",
-          "Native Apps for MacOS, Windows, iOS and Android — Access apps suited to your system.",
-          "Open APIs and Third-Party Apps — Open other apps and use APIs in the workspace.",
-          "Managed Guest User Access — Maintain information security with managed guest access.",
-          "SAML-Based Single Sign-On (SSO) — Log in securely without passwords based on sessions.",
-          "Enterprise Security and Controls — Maintain control over your team in a secure system.",
-        ],
-      },
-    ],
-  },
   "huawei-cloud-services": {
     heading: "Huawei Cloud Services For Your Business In Dubai",
     sections: [
@@ -914,27 +885,6 @@ export const serviceCopy: Record<string, SourcePageCopy> = {
         heading: "Secure Your Business with Sophos Security in Dubai!",
         paragraphs: [
           "Protect your network, data, and communications with Sophos Firewall in Dubai and Sophos Security in Dubai solutions. From next-generation firewalls to advanced email security services, these solutions provide protection against cyber threats, ransomware, and unauthorized access.",
-        ],
-      },
-    ],
-  },
-  "ibm-mass-360": {
-    heading: "IBM MASS 360",
-    sections: [
-      {
-        heading: "Our Comprehensive IBM MaaS 360 Service",
-        paragraphs: [
-          "IBM MASS 360 is a trusted enterprise mobility management solution that makes working in a mobile world more simpler and safer. Use powerful mobile device management with comprehensive, integrated protection to enable applications, content, email and devices, without compromising the user experience, data security or privacy.",
-        ],
-        points: [
-          "Embrace BYOD with MDM",
-          "Contain corporate data on mobile devices",
-          "Enable secure content collaboration",
-          "Stop mobile malware and rogue devices",
-          "Get instant insights and take action",
-          "Manage devices out-of-the-box",
-          "Secure all PCs and Macs",
-          "Use a trusted MDM platform",
         ],
       },
     ],
@@ -1078,7 +1028,6 @@ export const serviceCopy: Record<string, SourcePageCopy> = {
         points: [
           "O365 Advanced Threat Protection — Cloud-based email filtering designed to secure organizations from phishing, malware, and zero-day exploits.",
           "Sophos Firewall — Advanced firewalls protect networks, data, and communications from cyber threats and unauthorized access.",
-          "IBM MaaS 360 — A solution for securing and managing mobile devices, laptops, content, and apps.",
           "Mimecast — A cloud-based email security platform that protects against email-borne threats and supports email continuity and data loss prevention.",
           "Barracuda Email Security — A solution for secure and compliant email communication, including email continuity and encryption.",
         ],

@@ -25,7 +25,6 @@ const securityIcons: Record<string, LucideIcon> = {
   "mimecast-dubai": Mail,
   "barracuda-email-security": Mail,
   "sophos-security-in-dubai": ShieldCheck,
-  "ibm-mass-360": Network,
   "top-security-solutions-for-ransomware-dubai": Shield,
 };
 
@@ -33,7 +32,6 @@ const securityPartners = [
   { name: "Microsoft 365", image: "/images/partners/microsoft.svg" },
   { name: "Sophos", image: "/images/partners/sophos.png" },
   { name: "Mimecast", image: "/images/partners/mimecast.png" },
-  { name: "IBM MaaS360", image: "/images/category1/4prod3.png" },
   { name: "Barracuda" },
 ];
 

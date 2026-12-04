@@ -140,11 +140,6 @@ export const sourceSeo: Record<string, SourceSeo> = {
     description:
       "Protect your data with reliable backup solutions in Dubai. We offer secure cloud backup and professional data backup services to keep your information safe.",
   },
-  "/cloud-services/quality-ibm-watson-workspace-in-dubai": {
-    title: "IBM Watson Workspace Solutions in Dubai - Rounak Computers",
-    description:
-      "Enhance collaboration with IBM Watson Workspace solutions in Dubai. Rounak Computers provides AI-powered tools for smarter workflows and team efficiency.",
-  },
   "/cloud-services/huawei-cloud-services": {
     title: "Huawei Cloud Service in Dubai | Secure Cloud Solutions | Rounak Computers",
     description:
@@ -164,11 +159,6 @@ export const sourceSeo: Record<string, SourceSeo> = {
     title: "Sophos Security Solutions in Dubai - Rounak Computers",
     description:
       "Protect your business with Sophos Security solutions in Dubai. Rounak Computers offers comprehensive cybersecurity and advanced threat protection for businesses.",
-  },
-  "/security/ibm-mass-360": {
-    title: "M MaaS 360 Security Solutions in Dubai - Rounak Computers",
-    description:
-      "Safeguard your business with IBM MaaS 360 security solutions in Dubai. Rounak Computers provides mobile device management, endpoint security, and data protection.",
   },
   "/security/mimecast-dubai": {
     title: "Mimecast Email Security Solutions in Dubai - Rounak Computers",
