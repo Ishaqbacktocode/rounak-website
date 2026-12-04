@@ -28,7 +28,6 @@ const cloudIcons: Record<string, LucideIcon> = {
   "azure-cloud-services": Server,
   "alibaba-cloud": Layers3,
   "huawei-cloud-services": Workflow,
-  "quality-ibm-watson-workspace-in-dubai": Cloud,
   "disaster-recovery-as-service-draas": RefreshCw,
   "best-solutions-to-backup-your-data": Database,
   "migration-services": ArrowUpRight,

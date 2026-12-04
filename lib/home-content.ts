@@ -42,7 +42,6 @@ export const cloud = {
     { title: "Migration Services", href: "/cloud-services/migration-services", image: `${c1}/3prod5.png`, text: "Professional cloud migration services allow you to transfer workloads to the cloud with minimal risk. We ensure smooth migration of data and applications using IaaS, PaaS and SaaS models to optimize IT resources." },
     { title: "Data Backup", href: "/cloud-services/best-solutions-to-backup-your-data", image: `${c1}/3prod6.png`, text: "Reliable and encrypted cloud backup solutions protect corporate information from hardware failures, cyber attacks, and unforeseen threats. Automatic processes preserve the integrity and confidentiality of data." },
     { title: "Cloud Services in the UAE", href: "/cloud-services", image: `${c1}/3prod1.png`, text: "Modern cloud solutions in UAE provide companies with flexible and cost-effective infrastructure. We offer virtualization, DevOps support, disaster recovery, and edge server solutions to enhance efficiency and scalability." },
-    { title: "IBM Watson Workspace", href: "/cloud-services/quality-ibm-watson-workspace-in-dubai", image: `${c1}/3prod7.png`, text: "IBM Watson Workspace is a cloud-based collaboration platform with artificial intelligence support. It integrates with enterprise applications, improves communication, and automates processes, helping companies make more accurate decisions." },
     { title: "Huawei Cloud Services", href: "/cloud-services/huawei-cloud-services", image: `${c1}/3prod8.png`, text: "Huawei Cloud includes solutions in the field of big data, AI and high-performance computing. The highly secure cloud architecture supports digital transformation processes and helps optimize business performance in Dubai." },
     { title: "Alibaba Cloud", href: "/cloud-services/alibaba-cloud", image: `${IMG}/2026/02/17/alibaba-cloud-logo.webp`, text: "Reliable and scalable cloud storage solutions from Alibaba Cloud protect your corporate data with built-in security and automatic backup features." },
   ] as Card[],
@@ -51,7 +50,6 @@ export const cloud = {
 export const security: Card[] = [
   { title: "Advance Threat Protection", href: "/security/o365-advance-threat-protection", image: `${c1}/4prod4.png` },
   { title: "Sophos Security in Dubai", href: "/security/sophos-security-in-dubai", image: `${c1}/4prod1.png` },
-  { title: "IBM MASS 360", href: "/security/ibm-mass-360", image: `${c1}/4prod3.png` },
   { title: "Mimecast Dubai", href: "/security/mimecast-dubai", image: `${c1}/4prod2.png` },
   { title: "Top Security Solutions", href: "/security/top-security-solutions-for-ransomware-dubai", image: `${c1}/4prod7.png` },
   { title: "Barracuda Email Security", href: "/security/barracuda-email-security", image: `${c1}/4prod5.png` },

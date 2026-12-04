@@ -73,7 +73,6 @@ export const services: Service[] = [
   { category: "cloud-services", slug: "azure-cloud-services", title: "Microsoft Azure", group: "Platforms", summary: "Enterprise cloud with hybrid and multi-cloud support." },
   { category: "cloud-services", slug: "alibaba-cloud", title: "Alibaba Cloud", group: "Platforms", summary: "AI and cloud computing services with built-in security and backup." },
   { category: "cloud-services", slug: "huawei-cloud-services", title: "Huawei Cloud", group: "Platforms", summary: "Big data, AI and high-performance computing on Huawei Cloud." },
-  { category: "cloud-services", slug: "quality-ibm-watson-workspace-in-dubai", title: "IBM Watson Workspace", group: "Platforms", summary: "AI-supported collaboration that connects to your enterprise apps." },
   { category: "cloud-services", slug: "disaster-recovery-as-service-draas", title: "Disaster Recovery (DRaaS)", group: "Protect & migrate", summary: "Replicate workloads to the cloud and fail over fast to keep the business running." },
   { category: "cloud-services", slug: "best-solutions-to-backup-your-data", title: "Cloud Backup", group: "Protect & migrate", summary: "Encrypted, automated backup that protects against hardware failure and attacks." },
   { category: "cloud-services", slug: "migration-services", title: "Cloud Migration", group: "Protect & migrate", summary: "Move data and applications to the cloud with minimal risk and downtime." },
@@ -83,7 +82,6 @@ export const services: Service[] = [
   { category: "security", slug: "mimecast-dubai", title: "Mimecast", group: "Email security", summary: "Email security, archiving and continuity from Mimecast." },
   { category: "security", slug: "barracuda-email-security", title: "Barracuda Email Security", group: "Email security", summary: "Layered email protection against spam, phishing and ransomware." },
   { category: "security", slug: "sophos-security-in-dubai", title: "Sophos Firewall", group: "Network & endpoint", summary: "Next-generation firewall and endpoint protection from Sophos." },
-  { category: "security", slug: "ibm-mass-360", title: "IBM MaaS360", group: "Network & endpoint", summary: "Unified endpoint and mobile device management." },
   { category: "security", slug: "top-security-solutions-for-ransomware-dubai", title: "Ransomware Protection", group: "Network & endpoint", summary: "Layered defences and recovery planning against ransomware." },
     { category: "security", slug: "guaranteed-information-security-in-dubai", title: "Guaranteed Information Security", group: "Network & endpoint", summary: "Advanced ICT and information security solutions for UAE businesses." },
 ];
