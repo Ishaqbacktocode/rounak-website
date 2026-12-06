@@ -4,7 +4,6 @@ import { HomeSolutions } from "@/components/home/home-solutions";
 import { Partners } from "@/components/partners";
 import { AboutIntro } from "@/components/home/about-intro";
 import { Approach } from "@/components/home/approach";
-import { AiSeal } from "@/components/home/ai-seal";
 import { Testimonials } from "@/components/home/testimonials";
 import { HomeFaq } from "@/components/home/faq";
 import { HomeCta } from "@/components/home/cta";
@@ -43,7 +42,6 @@ export default function Home() {
       <HomeHero />
       <Partners />
       <HomeSolutions />
-      <AiSeal />
       <Testimonials />
       <AboutIntro />
       <Approach />

@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Award, Sparkles } from "lucide-react";
+import { Award, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { aiSeal } from "@/lib/home-content";
 
@@ -71,16 +70,6 @@ export function AiSeal() {
                 <p className="mt-1 text-sm text-muted-foreground">Small Enterprises category · Dubai AI Week 2025</p>
               </div>
 
-              <Link
-                href="/about-us"
-                className="group relative mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold transition-colors hover:text-[var(--brand)]"
-              >
-                More about Rounak Computers
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 text-[var(--brand)] transition-transform group-hover:translate-x-1"
-                />
-              </Link>
             </div>
           </Reveal>
         </div>
