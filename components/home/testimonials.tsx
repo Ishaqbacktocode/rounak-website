@@ -2,14 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Pause,
-  Play,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Star } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/reveal";
 import { reviews } from "@/lib/home-content";
@@ -29,21 +22,20 @@ const platforms = [
   },
 ] as const;
 
-function Rating({ value, label }: { value: number; label: string }) {
+function Rating({ value }: { value: number }) {
   return (
     <div className="flex items-center gap-1" aria-label={`${value} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}
           aria-hidden="true"
-          className={`size-4 ${
+          className={`size-3.5 ${
             index < value
-              ? "fill-amber-400 text-amber-400"
+              ? "fill-[var(--brand)] text-[var(--brand)]"
               : "text-muted-foreground/30"
           }`}
         />
       ))}
-      <span className="sr-only">{label}</span>
     </div>
   );
 }
@@ -81,8 +73,8 @@ function ReviewSlider({
   if (!activeReview) return null;
 
   return (
-    <div
-      className="mx-auto max-w-4xl"
+    <section
+      className="flex h-full flex-col rounded-3xl border border-foreground/10 bg-card/75 p-5 shadow-sm sm:p-7"
       role="region"
       aria-roledescription="carousel"
       aria-label={`${platform.name} testimonials`}
@@ -95,92 +87,78 @@ function ReviewSlider({
         }
       }}
     >
-      <div className="relative overflow-hidden rounded-[2rem] border border-foreground/10 bg-card/75 p-6 shadow-xl shadow-[var(--brand)]/5 backdrop-blur-sm sm:p-10 md:p-12">
-        <div
-          aria-hidden="true"
-          className="testimonial-card-glow pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-[var(--brand)] opacity-[0.09] blur-[90px]"
-        />
-        <div
-          aria-hidden="true"
-          className="testimonial-card-glow testimonial-card-glow-delay pointer-events-none absolute -bottom-40 -left-24 size-80 rounded-full bg-[var(--brand-2)] opacity-[0.08] blur-[100px]"
-        />
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.figure
-            key={`${platform.source}-${activeIndex}`}
-            initial={reduceMotion ? false : { opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, x: -24 }}
-            transition={{ duration: reduceMotion ? 0 : 0.35, ease: "easeOut" }}
-            className="relative flex min-h-64 flex-col"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <div className="flex items-center justify-between gap-4">
-              <Rating
-                value={activeReview.rating}
-                label={`${activeReview.rating} out of 5 stars`}
-              />
-              <span className="rounded-full border border-foreground/10 bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground">
-                Client review
-              </span>
-            </div>
-            <blockquote className="mt-7 flex-1 text-lg leading-8 tracking-tight text-foreground/90 sm:text-xl sm:leading-9">
-              “{activeReview.text}”
-            </blockquote>
-            <figcaption className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-foreground/10 pt-5">
-              <div>
-                <span className="block font-semibold">{activeReview.author}</span>
-                <span className="mt-1 block text-sm text-muted-foreground">
-                  {platform.name} reviewer
-                </span>
-              </div>
-              <span className="text-sm tabular-nums text-muted-foreground">
-                {String(activeIndex + 1).padStart(2, "0")}{" "}
-                <span className="px-1 text-foreground/30">/</span>{" "}
-                {String(items.length).padStart(2, "0")}
-              </span>
-            </figcaption>
-          </motion.figure>
-        </AnimatePresence>
+      <div className="flex items-center justify-between gap-4 border-b border-foreground/10 pb-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-24 items-center justify-center rounded-xl bg-background px-2">
+            <Image
+              src={platform.logo}
+              alt=""
+              width={100}
+              height={40}
+              className="max-h-7 w-auto max-w-full object-contain"
+            />
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold">{platform.name}</h3>
+            <p className="text-sm text-muted-foreground">{items.length} client reviews</p>
+          </div>
+        </div>
+        <a
+          href={platform.href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`View ${platform.name} reviews (opens in a new tab)`}
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-foreground/10 text-muted-foreground transition-colors hover:border-[var(--brand)]/30 hover:text-[var(--brand)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
+        >
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </a>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" aria-label="Choose a review">
-          {items.map((item, index) => (
-            <button
-              key={`${item.author}-${index}`}
-              type="button"
-              aria-label={`Show review ${index + 1} by ${item.author}`}
-              aria-current={index === activeIndex}
-              onClick={() => setActiveIndex(index)}
-              className={`h-2 rounded-full transition-all ${
-                index === activeIndex
-                  ? "w-7 bg-[var(--brand)]"
-                  : "w-2 bg-foreground/20 hover:bg-foreground/40"
-              }`}
-            />
-          ))}
-        </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.figure
+          key={`${platform.source}-${activeIndex}`}
+          initial={reduceMotion ? false : { opacity: 0, x: 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, x: -12 }}
+          transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
+          className="flex flex-1 flex-col pt-5"
+          aria-live={isPlaying && !isHovered && !isFocused && !reduceMotion ? "off" : "polite"}
+          aria-atomic="true"
+        >
+          <Rating value={activeReview.rating} />
+          <blockquote className="mt-4 flex-1 text-base leading-7 text-foreground/90">
+            “{activeReview.text}”
+          </blockquote>
+          <figcaption className="mt-5 flex items-center gap-3">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
+              {activeReview.author.charAt(0)}
+            </span>
+            <span>
+              <span className="block text-sm font-semibold">{activeReview.author}</span>
+              <span className="block text-sm text-muted-foreground">{platform.name} reviewer</span>
+            </span>
+          </figcaption>
+        </motion.figure>
+      </AnimatePresence>
 
+      <div className="mt-5 flex items-center justify-between gap-4 border-t border-foreground/10 pt-4">
+        <span className="text-sm tabular-nums text-muted-foreground" aria-label={`Review ${activeIndex + 1} of ${items.length}`}>
+          {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+        </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label={isPlaying ? "Pause automatic reviews" : "Play automatic reviews"}
             onClick={() => setIsPlaying((playing) => !playing)}
-            className="flex size-10 items-center justify-center rounded-full border border-foreground/10 bg-background/70 text-muted-foreground transition-colors hover:text-foreground"
+            className="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
           >
-            {isPlaying ? (
-              <Pause aria-hidden="true" className="size-4" />
-            ) : (
-              <Play aria-hidden="true" className="size-4" />
-            )}
+            {isPlaying ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
           </button>
           <button
             type="button"
             aria-label="Previous review"
             onClick={() => showReview(-1)}
-            className="flex size-10 items-center justify-center rounded-full border border-foreground/10 bg-background/70 transition-colors hover:border-[var(--brand)]/30 hover:text-[var(--brand)]"
+            className="flex size-9 items-center justify-center rounded-full border border-foreground/10 transition-colors hover:border-[var(--brand)]/30 hover:text-[var(--brand)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
           </button>
@@ -188,96 +166,43 @@ function ReviewSlider({
             type="button"
             aria-label="Next review"
             onClick={() => showReview(1)}
-            className="flex size-10 items-center justify-center rounded-full border border-foreground/10 bg-background/70 transition-colors hover:border-[var(--brand)]/30 hover:text-[var(--brand)]"
+            className="flex size-9 items-center justify-center rounded-full border border-foreground/10 transition-colors hover:border-[var(--brand)]/30 hover:text-[var(--brand)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
           >
             <ArrowRight aria-hidden="true" className="size-4" />
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 export function Testimonials() {
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
-      <div
-        aria-hidden="true"
-        className="testimonial-background-glow pointer-events-none absolute -left-48 top-1/4 size-[32rem] rounded-full bg-[var(--brand)] opacity-[0.08] blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="testimonial-background-glow testimonial-background-glow-delay pointer-events-none absolute -right-48 bottom-0 size-[32rem] rounded-full bg-[var(--brand-2)] opacity-[0.07] blur-[120px]"
-      />
-      <div className="relative mx-auto max-w-7xl px-6">
-        <Reveal className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
-            Real people, real results
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-            Trusted by businesses across the UAE
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+    <section className="overflow-hidden px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
+              Real people, real results
+            </p>
+            <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight md:text-4xl">
+              Trusted by businesses across the UAE
+            </h2>
+          </div>
+          <p className="max-w-xs text-sm leading-6 text-muted-foreground">
             Read what clients say about working with the Rounak Computers team.
           </p>
         </Reveal>
 
-        <div className="space-y-14 md:space-y-16">
-          {platforms.map((platform, platformIndex) => {
-            const platformReviews = reviews.filter(
-              (review) => review.source === platform.source
-            );
-
-            return (
-              <section key={platform.source} aria-labelledby={`${platform.source}-reviews`}>
-                <Reveal
-                  delay={platformIndex * 0.08}
-                  className="mb-6 flex flex-col justify-between gap-5 border-b border-foreground/10 pb-5 sm:flex-row sm:items-center"
-                >
-                  <div className="flex flex-wrap items-center gap-5">
-                    <Image
-                      src={platform.logo}
-                      alt={`${platform.name} logo`}
-                      width={140}
-                      height={48}
-                      className="h-9 w-auto max-w-36 object-contain"
-                    />
-                    <div className="hidden h-9 w-px bg-foreground/10 sm:block" />
-                    <div>
-                      <h3
-                        id={`${platform.source}-reviews`}
-                        className="text-lg font-semibold tracking-tight"
-                      >
-                        {platform.name}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-muted-foreground">
-                        {platformReviews.length} client reviews
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 sm:justify-end">
-                    <div className="flex items-center gap-2">
-                      <Rating value={5} label="5-star reviews" />
-                      <span className="text-sm font-medium">Client ratings</span>
-                    </div>
-                    <a
-                      href={platform.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      View reviews
-                      <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </a>
-                  </div>
-                </Reveal>
-
-                <Reveal delay={platformIndex * 0.08}>
-                  <ReviewSlider items={platformReviews} platform={platform} />
-                </Reveal>
-              </section>
-            );
-          })}
+        <div className="grid gap-4 md:grid-cols-2">
+          {platforms.map((platform, index) => (
+            <Reveal key={platform.source} delay={index * 0.08} className="h-full">
+              <ReviewSlider
+                items={reviews.filter((review) => review.source === platform.source)}
+                platform={platform}
+              />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
