@@ -33,13 +33,17 @@ export function AboutIntro() {
             Who we are
           </p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-            Your trusted IT partner in Dubai
+            Your cloud and AI partner in Dubai
           </h2>
-          <p className="mt-6 text-base leading-7 text-muted-foreground">{aboutText.who}</p>
+          <p className="mt-6 text-base leading-7 text-muted-foreground">
+            For over 20 years, Rounak Computers has helped businesses in Dubai make technology work for them. Our team brings that experience to cloud migration, Microsoft solutions and ongoing IT support.
+          </p>
 
           <div className="mt-8 border-t border-foreground/10 pt-6">
-            <h3 className="text-lg font-semibold tracking-tight">What we do</h3>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">{aboutText.what}</p>
+            <h3 className="text-lg font-semibold tracking-tight">From planning to ongoing support</h3>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              Whether you&apos;re moving to Microsoft 365, exploring Azure or introducing Copilot, we help you choose, implement and manage solutions that fit your business.
+            </p>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

@@ -6,13 +6,12 @@ export function HomeCta() {
   return (
     <section className="px-6 pb-16">
       <Reveal className="home-cta-panel site-cta-panel mx-auto max-w-6xl rounded-[2rem] border p-10 text-center md:p-16">
-        <p className="text-sm text-[var(--brand)]">Let Us Elevate Your Business</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
-          Let Us Help You Succeed
+        <p className="text-sm text-[var(--brand)]">Let&apos;s get started</p>
+        <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight md:text-5xl">
+          Ready to move to the cloud or put AI to work?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Transform your business into a future-ready digital enterprise with our comprehensive
-          cloud solutions at Rounak Computers.
+          Tell us what your business needs. Our Dubai team will help you explore the right cloud and AI solutions.
         </p>
         <Button
           render={<Link href="/contact-us" />}
@@ -20,7 +19,7 @@ export function HomeCta() {
           size="lg"
           className="mt-8 rounded-full"
         >
-          Contact Us Now
+          Book a consultation
         </Button>
       </Reveal>
     </section>

@@ -69,7 +69,7 @@ export const aiSeal = {
   title: "Recognized for Excellence in AI by the Government of Dubai",
   paragraphs: [
     "We're proud to share that Rounak Computers has been awarded the Dubai AI Seal by the Government of Dubai during the Dubai AI Week on 21 April 2025.",
-    "Out of 325 companies certified across the UAE, we are honored to be named one of just nine recipients. Rounak received the award under the Small Enterprises category (tier not assigned yet). This recognition reflects our team's continued focus on building responsible, high-impact AI solutions that contribute to meaningful digital transformation.",
+    "Rounak received the award in the Small Enterprises category. This recognition reflects our team's continued focus on responsible AI and meaningful digital transformation.",
     "Thank you to our partners, customers, and the broader community for your ongoing support.",
   ],
 };
