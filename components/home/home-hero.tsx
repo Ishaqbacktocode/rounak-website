@@ -19,24 +19,23 @@ export function HomeHero() {
           </Link>
 
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-            Innovative IT Solutions to Empower Your{" "}
+            Cloud and AI solutions for businesses in{" "}
             <span className="home-hero-accent bg-gradient-to-r from-[var(--brand)] to-[var(--brand-2)] bg-clip-text text-transparent">
-              Business
+              Dubai
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Explore our range of products, including Microsoft Copilot, CCTV Solutions, and more,
-            to enhance your business operations.
+            Move to the cloud, empower your team with Microsoft 365 and Copilot, and protect your business with expert support from Rounak Computers.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Button
-              render={<Link href="/products" />}
+              render={<Link href="/contact-us" />}
               nativeButton={false}
               size="lg"
               className="h-12 rounded-full px-6 text-sm"
             >
-              View Products <ArrowRight />
+              Book a consultation <ArrowRight />
             </Button>
             <Button
               render={<Link href="/cloud-services" />}
@@ -95,10 +94,10 @@ export function HomeHero() {
 
           <div className="absolute -bottom-5 right-4 rounded-2xl border border-foreground/10 bg-background/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:-right-5 sm:px-5">
             <p className="text-xs font-medium text-muted-foreground">
-              Recognized among
+              Recognized at
             </p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight">
-              9<span className="text-muted-foreground"> of 325</span>
+            <p className="mt-1 text-lg font-semibold tracking-tight">
+              Dubai AI Week 2025
             </p>
           </div>
         </div>

@@ -16,7 +16,7 @@ const seo = getSourceSeo("/");
 export const metadata: Metadata = {
   title: seo?.title,
   description:
-    "Rounak Computers provides customized IT solutions, including hardware sales, software licensing, web development, and consulting, helping businesses achieve growth effectively.",
+    "Cloud migration, Microsoft 365, Copilot and cloud security for businesses in Dubai. Work with Rounak Computers to move forward with confidence.",
   alternates: { canonical: "/" },
 };
 
@@ -42,12 +42,12 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HomeHero />
       <Partners />
-      <AboutIntro />
       <HomeSolutions />
-      <Approach />
       <AiSeal />
-      <HomeCta />
       <Testimonials />
+      <AboutIntro />
+      <Approach />
+      <HomeCta />
       <HomeFaq />
       <script
         type="application/ld+json"
