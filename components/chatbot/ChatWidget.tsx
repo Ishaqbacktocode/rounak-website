@@ -314,7 +314,7 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] sm:bottom-[5.25rem] sm:right-5"
+        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] sm:bottom-5 sm:right-5"
         aria-label={open ? "Close Rounak AI" : "Open Rounak AI"}
         aria-expanded={open}
       >

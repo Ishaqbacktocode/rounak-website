@@ -318,10 +318,6 @@ button {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 18%, transparent);
 }
 
-.site-whatsapp {
-  box-shadow: 0 12px 32px color-mix(in oklab, oklch(0.68 0.18 150) 28%, transparent);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
