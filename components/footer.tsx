@@ -6,6 +6,7 @@ import {
   categoryList,
   companyLinks,
   contact,
+  getTelLink,
   groupServices,
   legalLinks,
   socials,
@@ -93,14 +94,18 @@ export function Footer() {
 
           <address className="space-y-4 text-sm not-italic text-muted-foreground lg:col-span-4">
             <p className="text-sm font-semibold text-foreground">Contact</p>
-            <a href={`tel:${contact.mobile.replace(/\s/g, "")}`} className={`flex gap-3 ${linkClass}`}>
-              <Phone className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
-              <span>
-                {contact.mobile}
-                <br />
-                {contact.landline}
-              </span>
-            </a>
+            <div className="space-y-3">
+              {[contact.mobile, contact.landline].map((number) => (
+                <a
+                  key={number}
+                  href={getTelLink(number)}
+                  className={`flex items-center gap-3 ${linkClass} hover:text-[var(--brand)]`}
+                >
+                  <Phone className="size-4 shrink-0 text-[var(--brand)]" />
+                  <span>{number}</span>
+                </a>
+              ))}
+            </div>
             <a href={contact.whatsapp} target="_blank" rel="noreferrer" className={`flex gap-3 ${linkClass}`}>
               <MessageCircle className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
               WhatsApp us

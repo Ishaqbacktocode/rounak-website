@@ -114,7 +114,7 @@ export const contact = {
   email: "info@rounakcomputers.com",
   mobile: "+971 55 4752 832",
   landline: "+971 4 386 5656",
-  address: "602, 6th Floor, Al Rifaa Plaza, Khalid Bin Al Waleed Road, Dubai, UAE",
+  address: "97 Khalid Bin Al Waleed Rd, Al Souq Al Kabeer, Al Fahidi, Dubai, United Arab Emirates",
   whatsapp: "https://wa.me/971554752832",
 };
 
