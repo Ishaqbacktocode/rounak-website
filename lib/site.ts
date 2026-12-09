@@ -37,7 +37,7 @@ export const categories: Record<
   },
 };
 
-export const categoryList = Object.values(categories);
+export const categoryList = [categories["cloud-services"], categories.security, categories.products, categories["it-services"]];
 
 export type Service = {
   category: CategorySlug;

@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Award, Sparkles } from "lucide-react";
+import { Award, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { aiSeal } from "@/lib/home-content";
 
@@ -66,28 +65,11 @@ export function AiSeal() {
                 ))}
               </div>
 
-              <div className="relative mt-8 grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2 border-y border-foreground/10 py-5">
-                <p className="text-4xl font-semibold leading-none tracking-[-0.06em] sm:text-5xl">
-                  09<span className="text-[var(--brand)]">/</span>325
-                </p>
-                <p className="text-sm font-medium leading-5">
-                  selected companies
-                  <span className="block text-xs font-normal text-muted-foreground">
-                    recognized across the UAE
-                  </span>
-                </p>
+              <div className="relative mt-8 border-y border-foreground/10 py-5">
+                <p className="text-sm font-medium">Dubai AI Seal recipient</p>
+                <p className="mt-1 text-sm text-muted-foreground">Small Enterprises category · Dubai AI Week 2025</p>
               </div>
 
-              <Link
-                href="/about-us"
-                className="group relative mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold transition-colors hover:text-[var(--brand)]"
-              >
-                More about Rounak Computers
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 text-[var(--brand)] transition-transform group-hover:translate-x-1"
-                />
-              </Link>
             </div>
           </Reveal>
         </div>
