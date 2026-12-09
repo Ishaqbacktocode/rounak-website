@@ -80,6 +80,7 @@ export function ProductPageSections() {
                         alt=""
                         width={1200}
                         height={675}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         className="h-44 w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />

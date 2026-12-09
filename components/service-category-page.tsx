@@ -86,6 +86,7 @@ export function ServiceCategoryPage({ slug }: { slug: ServiceCategory }) {
                   alt="IT infrastructure support"
                   width={900}
                   height={560}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   priority
                   className="h-96 w-full rounded-[1.5rem] object-cover object-center"
                 />
@@ -178,7 +179,14 @@ export function ServiceCategoryPage({ slug }: { slug: ServiceCategory }) {
             <div key={group.group}>
               {isItServices && groupImages[group.group] && (
                 <div className="mb-5 overflow-hidden rounded-2xl border border-foreground/10">
-                  <Image src={groupImages[group.group]} alt="" width={1600} height={900} className="h-48 w-full object-cover object-center transition-transform duration-700 hover:scale-105" />
+                  <Image
+                    src={groupImages[group.group]}
+                    alt=""
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="h-48 w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  />
                 </div>
               )}
               <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">{group.group}</h3>

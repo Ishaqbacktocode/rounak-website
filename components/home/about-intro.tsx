@@ -8,7 +8,7 @@ export function AboutIntro() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
       <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <Reveal className="relative">
+        <Reveal className="home-scroll-reveal relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-foreground/10 shadow-2xl shadow-[var(--brand)]/10">
             <Image
               src="/images/about-team.jpg"
@@ -28,7 +28,7 @@ export function AboutIntro() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="home-scroll-reveal">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
             Who we are
           </p>

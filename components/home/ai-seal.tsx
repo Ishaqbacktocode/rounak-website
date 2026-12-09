@@ -35,7 +35,7 @@ export function AiSeal() {
                 fill
                 priority={false}
                 sizes="(min-width: 1024px) 62vw, 100vw"
-                className="ai-seal-photo object-contain"
+                className="object-contain"
               />
             </div>
             <div className="mt-3 flex items-center justify-between gap-4 px-1 text-xs text-muted-foreground">

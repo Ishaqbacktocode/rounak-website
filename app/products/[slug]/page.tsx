@@ -107,6 +107,7 @@ export default async function ProductPage({ params }: Props) {
                   alt={`${p.title} product visual`}
                   width={900}
                   height={560}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   priority
                   className="h-72 w-full rounded-[1.5rem] object-cover object-center sm:h-96"
                 />
@@ -240,6 +241,7 @@ export default async function ProductPage({ params }: Props) {
                     alt=""
                     width={800}
                     height={450}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="mb-5 h-32 w-full rounded-xl object-cover object-center"
                   />
                 )}

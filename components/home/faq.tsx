@@ -35,7 +35,7 @@ export function HomeFaq() {
 
         <div className="space-y-3">
           {homeFaqs.map(({ question, answer }, index) => (
-            <Reveal key={question} delay={Math.min(index * 0.05, 0.2)}>
+            <Reveal key={question} delay={Math.min(index * 0.05, 0.2)} className="home-scroll-reveal">
               <details className="faq-item group rounded-2xl border border-foreground/10 bg-card/65 transition-colors open:border-[var(--brand)]/25 open:bg-card/90">
                 <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl px-5 py-5 outline-none transition-colors hover:text-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-6">
                   <span className="hidden w-8 shrink-0 text-xs font-semibold tabular-nums text-[var(--brand)]/70 sm:block">

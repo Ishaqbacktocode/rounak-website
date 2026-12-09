@@ -184,6 +184,7 @@ export function ServiceDetailHero({
                       alt=""
                       width={160}
                       height={56}
+                      sizes="160px"
                       className="service-detail-brand-logo-image"
                     />
                   </span>

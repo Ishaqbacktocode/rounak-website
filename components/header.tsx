@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Menu, Moon, Plus, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -16,31 +15,36 @@ export function Header() {
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    let frame = 0;
+    const updateScrollState = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const next = window.scrollY > 24;
+        setScrolled((current) => current === next ? current : next);
+      });
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const active = categoryList.find((c) => c.slug === open);
 
   return (
-    <motion.header
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      className="site-header fixed inset-x-0 top-4 z-40 flex justify-center px-4"
-    >
+    <header className="site-header fixed inset-x-0 top-4 z-40 flex justify-center px-4">
       <div
-        className={`site-header-container relative w-full transition-all duration-300 ${
-
+        className={`site-header-container relative w-full ${
           scrolled ? "max-w-4xl" : "max-w-5xl"
         }`}
         onMouseLeave={() => setOpen(null)}
       >
         <nav
-          className={`site-header-nav flex items-center justify-between gap-6 border border-foreground/10 bg-background/70 px-5 backdrop-blur-xl transition-all duration-300 ${
-
+          className={`site-header-nav flex items-center justify-between gap-6 border border-foreground/10 bg-background/70 px-5 backdrop-blur-xl ${
             scrolled ? "h-12" : "h-14"
           }`}
         >
@@ -138,42 +142,34 @@ export function Header() {
                                 <Plus className={`size-5 transition-transform duration-300 ${expanded ? "rotate-45" : ""}`} />
                               </button>
                             </div>
-                            <AnimatePresence initial={false}>
-                              {expanded && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: "auto", opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                                  className="overflow-hidden"
-                                >
-                                  <div className="px-4 pb-4 pl-9">
-                                    <Link
-                                      href={`/${c.slug}`}
-                                      className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-[var(--brand)]"
-                                    >
-                                      View all {c.title}
-                                      <ArrowUpRight className="size-3.5" />
-                                    </Link>
-                                    <ul className="space-y-2 border-l border-foreground/10 pl-4 text-sm text-muted-foreground">
-                                      {groupServices(c.slug).flatMap((g) =>
-                                        g.items.map((s) => (
-                                          <li key={s.slug}>
-                                            <Link
-                                              href={`/${s.category}/${s.slug}`}
-                                              className="flex items-center justify-between gap-3 py-1.5 hover:text-foreground"
-                                            >
-                                              {s.title}
-                                              <ChevronRight className="size-3.5 opacity-50" />
-                                            </Link>
-                                          </li>
-                                        ))
-                                      )}
-                                    </ul>
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
+                            {expanded && (
+                              <div className="overflow-hidden">
+                                <div className="px-4 pb-4 pl-9">
+                                  <Link
+                                    href={`/${c.slug}`}
+                                    className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-[var(--brand)]"
+                                  >
+                                    View all {c.title}
+                                    <ArrowUpRight className="size-3.5" />
+                                  </Link>
+                                  <ul className="space-y-2 border-l border-foreground/10 pl-4 text-sm text-muted-foreground">
+                                    {groupServices(c.slug).flatMap((g) =>
+                                      g.items.map((s) => (
+                                        <li key={s.slug}>
+                                          <Link
+                                            href={`/${s.category}/${s.slug}`}
+                                            className="flex items-center justify-between gap-3 py-1.5 hover:text-foreground"
+                                          >
+                                            {s.title}
+                                            <ChevronRight className="size-3.5 opacity-50" />
+                                          </Link>
+                                        </li>
+                                      ))
+                                    )}
+                                  </ul>
+                                </div>
+                              </div>
+                            )}
                           </div>
                         );
                       })}
@@ -201,55 +197,49 @@ export function Header() {
           </div>
         </nav>
 
-        <AnimatePresence>
-          {active && (
-            <motion.div
-              key={active.slug}
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.18 }}
-              className="absolute inset-x-0 top-full hidden pt-3 md:block"
-            >
-              <div className="site-mega-menu grid grid-cols-[1fr_2fr] gap-8 rounded-3xl border border-foreground/10 bg-background/90 p-8 backdrop-blur-2xl">
-                <div>
-                  <h3 className="text-xl font-semibold">{active.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{active.tagline}</p>
-                  <Link
-                    href={`/${active.slug}`}
-                    onClick={() => setOpen(null)}
-                    className="mt-6 inline-flex items-center gap-1 text-sm text-[var(--brand)]"
-                  >
-                    View all <ArrowUpRight className="size-4" />
-                  </Link>
-                </div>
-                <div className="grid grid-cols-2 gap-8">
-                  {groupServices(active.slug).map((g) => (
-                    <div key={g.group}>
-                      <p className="mb-3 text-xs uppercase tracking-wider text-muted-foreground">
-                        {g.group}
-                      </p>
-                      <ul className="space-y-2">
-                        {g.items.map((s) => (
-                          <li key={s.slug}>
-                            <Link
-                              href={`/${s.category}/${s.slug}`}
-                              onClick={() => setOpen(null)}
-                              className="text-sm transition-colors hover:text-[var(--brand)]"
-                            >
-                              {s.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+        {active && (
+          <div
+            key={active.slug}
+            className="absolute inset-x-0 top-full hidden pt-3 md:block"
+          >
+            <div className="site-mega-menu grid grid-cols-[1fr_2fr] gap-8 rounded-3xl border border-foreground/10 bg-background/90 p-8 backdrop-blur-2xl">
+              <div>
+                <h3 className="text-xl font-semibold">{active.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{active.tagline}</p>
+                <Link
+                  href={`/${active.slug}`}
+                  onClick={() => setOpen(null)}
+                  className="mt-6 inline-flex items-center gap-1 text-sm text-[var(--brand)]"
+                >
+                  View all <ArrowUpRight className="size-4" />
+                </Link>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <div className="grid grid-cols-2 gap-8">
+                {groupServices(active.slug).map((g) => (
+                  <div key={g.group}>
+                    <p className="mb-3 text-xs uppercase tracking-wider text-muted-foreground">
+                      {g.group}
+                    </p>
+                    <ul className="space-y-2">
+                      {g.items.map((s) => (
+                        <li key={s.slug}>
+                          <Link
+                            href={`/${s.category}/${s.slug}`}
+                            onClick={() => setOpen(null)}
+                            className="text-sm transition-colors hover:text-[var(--brand)]"
+                          >
+                            {s.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-    </motion.header>
+    </header>
   );
 }

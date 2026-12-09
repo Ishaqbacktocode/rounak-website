@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 export function HomeCta() {
   return (
     <section className="px-6 pb-16">
-      <Reveal className="home-cta-panel site-cta-panel mx-auto max-w-6xl rounded-[2rem] border p-10 text-center md:p-16">
+      <Reveal className="home-scroll-reveal home-cta-panel site-cta-panel mx-auto max-w-6xl rounded-[2rem] border p-10 text-center md:p-16">
         <p className="text-sm text-[var(--brand)]">Let&apos;s get started</p>
         <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight md:text-5xl">
           Ready to move to the cloud or put AI to work?

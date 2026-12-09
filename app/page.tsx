@@ -4,7 +4,6 @@ import { HomeSolutions } from "@/components/home/home-solutions";
 import { Partners } from "@/components/partners";
 import { AboutIntro } from "@/components/home/about-intro";
 import { Approach } from "@/components/home/approach";
-import { BusinessPartners } from "@/components/home/business-partners";
 import { Testimonials } from "@/components/home/testimonials";
 import { HomeFaq } from "@/components/home/faq";
 import { HomeCta } from "@/components/home/cta";
@@ -46,7 +45,6 @@ export default function Home() {
       <Testimonials />
       <AboutIntro />
       <Approach />
-      <BusinessPartners />
       <HomeCta />
       <HomeFaq />
       <script

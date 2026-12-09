@@ -33,7 +33,7 @@ export function HomeSolutions() {
       className="scroll-mt-28 overflow-hidden px-6 py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
+        <Reveal className="home-scroll-reveal mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
               What we do
@@ -49,7 +49,7 @@ export function HomeSolutions() {
 
         <div className="grid gap-4 md:grid-cols-3">
           {solutions.map(({ href, icon: Icon, label, description, action }, index) => (
-            <Reveal key={href} delay={index * 0.05} className="h-full">
+            <Reveal key={href} delay={index * 0.05} className="home-scroll-reveal h-full">
               <Link
                 href={href}
                 className="site-card group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-[1.75rem] border border-foreground/10 bg-card/70 p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--brand)]/30 hover:bg-card hover:shadow-xl hover:shadow-[var(--brand)]/10 sm:p-7"

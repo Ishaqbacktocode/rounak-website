@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function HomeHero() {
@@ -11,7 +11,7 @@ export function HomeHero() {
         <div className="relative z-10">
           <Link
             href="/#dubai-ai-seal"
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/65 px-4 py-2 text-xs text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
+            className="home-hero-award mb-8 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/65 px-4 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur transition-colors hover:text-foreground"
           >
             <span className="size-2 rounded-full bg-emerald-500" />
             Dubai AI Seal recipient · 20+ years in Dubai
@@ -65,7 +65,7 @@ export function HomeHero() {
             aria-hidden="true"
             className="home-hero-orbit absolute -inset-3 rounded-[2.8rem] border border-[var(--brand)]/15 sm:-inset-5"
           />
-          <div className="relative overflow-hidden rounded-[2rem] border border-foreground/10 bg-background/60 p-2.5 shadow-2xl shadow-[var(--brand)]/15 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-3">
+          <div className="relative overflow-hidden rounded-[2rem] border border-foreground/10 bg-background/60 p-2.5 shadow-2xl shadow-[var(--brand)]/15 ring-1 ring-white/30 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-3">
             <div className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-slate-200 sm:rounded-[2rem]">
               <Image
                 src="/images/dubai-ai-seal.png"
@@ -85,20 +85,22 @@ export function HomeHero() {
                     Dubai AI Seal recipient
                   </p>
                 </div>
-                <span className="hidden rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs backdrop-blur sm:inline-flex">
-                  Dubai AI Week · 2025
-                </span>
               </div>
             </div>
           </div>
 
-          <div className="absolute -bottom-5 right-4 rounded-2xl border border-foreground/10 bg-background/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:-right-5 sm:px-5">
-            <p className="text-xs font-medium text-muted-foreground">
-              Recognized at
-            </p>
-            <p className="mt-1 text-lg font-semibold tracking-tight">
-              Dubai AI Week 2025
-            </p>
+          <div className="home-hero-recognition absolute -bottom-5 right-4 flex items-center gap-3 rounded-2xl border border-foreground/10 bg-background/90 p-3 shadow-xl shadow-[var(--brand)]/10 backdrop-blur-xl sm:-right-5 sm:gap-4 sm:p-4">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[var(--brand)]/15 bg-[var(--brand)]/10 text-[var(--brand)]">
+              <BadgeCheck aria-hidden="true" className="size-5" />
+            </span>
+            <span>
+              <span className="block text-xs font-medium text-muted-foreground">
+                Recognized at
+              </span>
+              <span className="mt-0.5 block text-base font-semibold tracking-tight sm:text-lg">
+                Dubai AI Week 2025
+              </span>
+            </span>
           </div>
         </div>
       </div>

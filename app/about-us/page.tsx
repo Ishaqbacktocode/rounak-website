@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
-  ArrowUpRight,
   Cloud,
   Headset,
   Laptop,
@@ -254,47 +253,6 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <Reveal className="relative order-2 lg:order-1">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-foreground/10 bg-card shadow-xl shadow-[var(--brand)]/5">
-              <Image
-                src="/images/2024/10/05/microsoft.png"
-                alt="Microsoft cloud solutions"
-                fill
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-contain p-6 sm:p-10"
-              />
-            </div>
-          </Reveal>
-          <Reveal delay={0.1} className="order-1 lg:order-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
-              Cloud expertise
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-              Make the most of the cloud
-            </h2>
-            <p className="mt-5 leading-7 text-muted-foreground">{aboutText.what}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/cloud-services"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
-              >
-                Explore cloud services <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-              <a
-                href={aboutText.sapUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-card/70 px-5 py-3 text-sm font-medium transition-colors hover:border-[var(--brand)]/30 hover:text-[var(--brand)]"
-              >
-                Find us in SAP <ArrowUpRight aria-hidden="true" className="size-4" />
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 

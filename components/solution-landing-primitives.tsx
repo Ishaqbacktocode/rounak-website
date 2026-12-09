@@ -189,6 +189,7 @@ export function SolutionPartnerStrip({
                     alt=""
                     width={142}
                     height={44}
+                    sizes="142px"
                     className="solution-partner-logo-image"
                   />
                 ) : (

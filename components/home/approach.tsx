@@ -12,7 +12,7 @@ export function Approach() {
         className="approach-glow pointer-events-none absolute -left-48 top-1/4 size-[32rem] rounded-full bg-[var(--brand)] opacity-[0.07] blur-[120px]"
       />
       <div className="relative mx-auto max-w-7xl">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="home-scroll-reveal mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
             A clear path to better IT
           </p>
@@ -33,7 +33,7 @@ export function Approach() {
             const Icon = stepIcons[index] ?? Lightbulb;
 
             return (
-              <Reveal key={step.title} delay={index * 0.1} className="h-full">
+              <Reveal key={step.title} delay={index * 0.1} className="home-scroll-reveal h-full">
                 <article className="approach-card group relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.75rem] border border-foreground/10 bg-card/75 p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--brand)]/30 hover:shadow-xl hover:shadow-[var(--brand)]/10 sm:p-8">
                   <div
                     aria-hidden="true"

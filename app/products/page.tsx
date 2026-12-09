@@ -55,6 +55,7 @@ export default function ProductsPage() {
                 alt=""
                 width={600}
                 height={400}
+                sizes="(min-width: 768px) 100vw, 100vw"
                 className="h-64 w-full rounded-2xl object-cover"
               />
             </div>
@@ -64,6 +65,7 @@ export default function ProductsPage() {
                 alt=""
                 width={220}
                 height={140}
+                sizes="144px"
                 className="h-24 w-36 rounded-xl object-cover"
               />
             </div>
@@ -73,6 +75,7 @@ export default function ProductsPage() {
                 alt=""
                 width={220}
                 height={140}
+                sizes="144px"
                 className="h-24 w-36 rounded-xl object-cover"
               />
             </div>

@@ -18,6 +18,7 @@ export function Logo({
         alt="Rounak Computers LLC"
         width={180}
         height={48}
+        sizes="200px"
         priority
         className={`w-auto brightness-0 invert ${className}`}
       />
@@ -31,6 +32,7 @@ export function Logo({
         alt="Rounak Computers LLC"
         width={180}
         height={48}
+        sizes="200px"
         priority
         className={`w-auto dark:hidden ${className}`}
       />
@@ -39,6 +41,7 @@ export function Logo({
         alt="Rounak Computers LLC"
         width={768}
         height={188}
+        sizes="200px"
         className={`hidden w-auto dark:block ${className}`}
       />
     </>

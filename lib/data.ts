@@ -54,6 +54,9 @@ export const partners: Partner[] = [
   { name: "Alibaba Cloud", logo: "/images/partners/alibaba-cloud.svg" },
   { name: "Huawei", logo: "/images/partners/huawei.svg" },
   { name: "Mimecast", logo: "/images/partners/mimecast.png" },
+  { name: "IBM", logo: "/images/about-partners/ibm.png" },
+  { name: "SonicWall", logo: "/images/about-partners/sonic.png" },
+  { name: "Stanley", logo: "/images/about-partners/stanley.png" },
 ];
 
 export const stats = [

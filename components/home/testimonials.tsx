@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Star } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/reveal";
 import { reviews } from "@/lib/home-content";
 
@@ -51,11 +50,32 @@ function ReviewSlider({
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const [isVisible, setIsVisible] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const activeReview = items[activeIndex];
 
   useEffect(() => {
-    if (!isPlaying || isHovered || isFocused || reduceMotion || items.length < 2) {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReduceMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying || isHovered || isFocused || !isVisible || reduceMotion || items.length < 2) {
       return;
     }
 
@@ -64,7 +84,7 @@ function ReviewSlider({
     }, 6500);
 
     return () => window.clearInterval(interval);
-  }, [isFocused, isHovered, isPlaying, items.length, reduceMotion]);
+  }, [isFocused, isHovered, isPlaying, isVisible, items.length, reduceMotion]);
 
   const showReview = (offset: number) => {
     setActiveIndex((index) => (index + offset + items.length) % items.length);
@@ -80,6 +100,7 @@ function ReviewSlider({
       aria-label={`${platform.name} testimonials`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      ref={sectionRef}
       onFocusCapture={() => setIsFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -95,6 +116,7 @@ function ReviewSlider({
               alt=""
               width={100}
               height={40}
+              sizes="96px"
               className="max-h-7 w-auto max-w-full object-contain"
             />
           </div>
@@ -114,13 +136,8 @@ function ReviewSlider({
         </a>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.figure
+        <figure
           key={`${platform.source}-${activeIndex}`}
-          initial={reduceMotion ? false : { opacity: 0, x: 12 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, x: -12 }}
-          transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
           className="flex flex-1 flex-col pt-5"
           aria-live={isPlaying && !isHovered && !isFocused && !reduceMotion ? "off" : "polite"}
           aria-atomic="true"
@@ -138,8 +155,7 @@ function ReviewSlider({
               <span className="block text-sm text-muted-foreground">{platform.name} reviewer</span>
             </span>
           </figcaption>
-        </motion.figure>
-      </AnimatePresence>
+        </figure>
 
       <div className="mt-5 flex items-center justify-between gap-4 border-t border-foreground/10 pt-4">
         <span className="text-sm tabular-nums text-muted-foreground" aria-label={`Review ${activeIndex + 1} of ${items.length}`}>
@@ -180,7 +196,7 @@ export function Testimonials() {
   return (
     <section className="overflow-hidden px-6 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+        <Reveal className="home-scroll-reveal mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
               Real people, real results
@@ -196,7 +212,7 @@ export function Testimonials() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {platforms.map((platform, index) => (
-            <Reveal key={platform.source} delay={index * 0.08} className="h-full">
+            <Reveal key={platform.source} delay={index * 0.08} className="home-scroll-reveal h-full">
               <ReviewSlider
                 items={reviews.filter((review) => review.source === platform.source)}
                 platform={platform}
