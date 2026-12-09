@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import { Footer, WhatsAppButton } from "@/components/footer";
+import { ChatWidget } from "@/components/chatbot/ChatWidget";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </SmoothScroll>
           <WhatsAppButton />
+          <ChatWidget />
           <Toaster />
         </ThemeProvider>
       </body>
