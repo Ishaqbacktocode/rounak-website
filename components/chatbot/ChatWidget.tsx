@@ -10,6 +10,12 @@ type ChatMessage = {
   content: string;
 };
 
+const streamErrorMarker = "\u001e";
+const streamErrors = {
+  quota: "Rounak AI has reached its current usage limit. Please try again later or contact our team.",
+  unavailable: "Rounak AI is temporarily unavailable. Please try again or contact our team.",
+};
+
 const welcome =
   "Hello! Welcome to Rounak Computers.\n\nI'm Rounak AI, your business IT assistant.\n\nI can help you explore our products, IT services, cloud solutions, security solutions, and technical support.\n\nHow can I assist you today?";
 
@@ -30,8 +36,11 @@ export function ChatWidget() {
     { id: "welcome", role: "assistant", content: welcome },
   ]);
   const [loading, setLoading] = useState(false);
+  const [waitingForFirstToken, setWaitingForFirstToken] = useState(false);
   const [error, setError] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
+  const firstChunkReceivedRef = useRef(false);
+  const pendingTextRef = useRef("");
 
   function scrollToBottom() {
     requestAnimationFrame(() =>
@@ -39,22 +48,28 @@ export function ChatWidget() {
     );
   }
 
-  async function sendMessage(text: string) {
+  async function sendMessage(text: string, retry = false) {
     const content = text.trim();
     if (!content || loading) return;
 
-    const userMessage: ChatMessage = {
-      id: crypto.randomUUID(),
-      role: "user",
-      content,
-    };
-    const nextMessages = [...messages, userMessage];
+    const lastUserIndex = retry
+      ? messages.findLastIndex((message) => message.role === "user")
+      : -1;
+    if (retry && lastUserIndex < 0) return;
+
+    const nextMessages: ChatMessage[] = retry
+      ? messages.slice(0, lastUserIndex + 1)
+      : [...messages, { id: crypto.randomUUID(), role: "user", content }];
     setMessages(nextMessages);
-    setInput("");
+    if (!retry) setInput("");
     setError("");
     setLoading(true);
+    setWaitingForFirstToken(true);
+    firstChunkReceivedRef.current = false;
+    pendingTextRef.current = "";
     scrollToBottom();
 
+    const assistantId = crypto.randomUUID();
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -74,30 +89,79 @@ export function ChatWidget() {
       const reader = response.body?.getReader();
       if (!reader) throw new Error("Streaming is unavailable.");
 
-      const assistantId = crypto.randomUUID();
       setMessages((current) => [
         ...current,
         { id: assistantId, role: "assistant", content: "" },
       ]);
 
       const decoder = new TextDecoder();
-      const chunks: string[] = [];
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(decoder.decode(value, { stream: true }));
-        const assistantText = chunks.join("");
+      function appendVisibleText(delta: string) {
+        if (!delta) return;
+        if (!firstChunkReceivedRef.current) {
+          firstChunkReceivedRef.current = true;
+          setWaitingForFirstToken(false);
+        }
         setMessages((current) =>
           current.map((message) =>
-            message.id === assistantId ? { ...message, content: assistantText } : message
+            message.id === assistantId
+              ? { ...message, content: message.content + delta }
+              : message
           )
         );
         scrollToBottom();
       }
+
+      function appendDelta(delta: string, flush = false) {
+        const combined = pendingTextRef.current + delta;
+        const errorIndex = combined.indexOf(streamErrorMarker);
+
+        if (errorIndex >= 0) {
+          appendVisibleText(combined.slice(0, errorIndex));
+          pendingTextRef.current = combined.slice(errorIndex);
+          if (flush) {
+            const errorCode = pendingTextRef.current.slice(streamErrorMarker.length);
+            setError(
+              errorCode === "Q" ? streamErrors.quota : streamErrors.unavailable
+            );
+            setMessages((current) =>
+              current.filter(
+                (message) => message.id !== assistantId || message.content.length > 0
+              )
+            );
+            pendingTextRef.current = "";
+          }
+          return;
+        }
+
+        const visibleLength = flush
+          ? combined.length
+          : Math.max(0, combined.length - streamErrorMarker.length + 1);
+        appendVisibleText(combined.slice(0, visibleLength));
+        pendingTextRef.current = combined.slice(visibleLength);
+      }
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          appendDelta(decoder.decode(), true);
+          break;
+        }
+        appendDelta(decoder.decode(value, { stream: true }));
+      }
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Something went wrong.");
+      setMessages((current) =>
+        current.filter(
+          (message) => message.id !== assistantId || message.content.length > 0
+        )
+      );
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : "Rounak AI could not complete that response. Please retry."
+      );
     } finally {
       setLoading(false);
+      setWaitingForFirstToken(false);
       scrollToBottom();
     }
   }
@@ -159,7 +223,7 @@ export function ChatWidget() {
                   </div>
                 </div>
               ))}
-              {loading && (
+              {loading && waitingForFirstToken && (
                 <div className="flex justify-start">
                   <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-foreground/10 bg-muted px-3.5 py-2.5 text-sm text-muted-foreground">
                     <Loader2 className="size-4 animate-spin" />
@@ -191,7 +255,7 @@ export function ChatWidget() {
                   type="button"
                   onClick={() => {
                     const lastUser = [...messages].reverse().find((message) => message.role === "user");
-                    if (lastUser) void sendMessage(lastUser.content);
+                    if (lastUser) void sendMessage(lastUser.content, true);
                   }}
                   className="mt-2 font-medium text-destructive underline"
                 >
