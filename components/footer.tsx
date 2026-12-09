@@ -22,7 +22,7 @@ export function Footer() {
         <div className="site-footer-cta flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-foreground/10 p-8 md:flex-row md:items-center md:p-10">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight">
-              Ready to simplify your IT?
+              Make cloud and AI work for you.
             </h2>
             <p className="mt-2 text-muted-foreground">
               Talk to a certified engineer. We usually reply within one working day.
