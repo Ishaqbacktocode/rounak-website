@@ -24,12 +24,14 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={toggleChat}
-        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] sm:bottom-5 sm:right-5"
+        className="chat-launcher group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-2.5 rounded-full border border-white/20 px-3 text-sm font-semibold text-white sm:bottom-5 sm:right-5"
         aria-label={open ? "Close Rounak AI" : "Open Rounak AI"}
         aria-expanded={open}
       >
-        {open ? <X className="size-5" /> : <Bot className="size-5" />}
-        <span className="hidden sm:inline">{open ? "Close" : "Rounak AI"}</span>
+        <span className="chat-launcher-mark flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/15">
+          {open ? <X aria-hidden="true" className="size-[1.125rem]" /> : <Bot aria-hidden="true" className="size-[1.125rem]" />}
+        </span>
+        <span className="relative z-10 hidden pr-2 sm:inline">{open ? "Close" : "Rounak AI"}</span>
       </button>
     </>
   );
